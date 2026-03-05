@@ -1,0 +1,143 @@
+/* ---- Global Layout ---- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+header {
+  width: 100%;
+  background: linear-gradient(135deg, #0061ff, #60efff);
+  color: white;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Main Container ---- */
+main {
+  width: 95%;
+  max-width: 1200px;
+  background: white;
+  margin-top: 2rem;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Upload Box ---- */
+.upload-section {
+  border: 2px dashed #0078ff;
+  border-radius: 12px;
+  text-align: center;
+  padding: 2rem;
+  background: #f0f7ff;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.upload-section:hover {
+  background: #e6f2ff;
+  border-color: #0056d1;
+}
+
+.upload-section input {
+  display: none;
+}
+
+.upload-section label {
+  cursor: pointer;
+  color: #0078ff;
+  font-weight: 600;
+}
+
+/* ---- Button ---- */
+button {
+  background: linear-gradient(135deg, #0078ff, #60efff);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  padding: 10px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 120, 255, 0.4);
+}
+
+/* ---- Text Output ---- */
+.output-container {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.text-box {
+  flex: 1;
+  min-width: 300px;
+  padding: 1rem;
+  background: #fafbfc;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.text-box h3 {
+  color: #0078ff;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---- SEO Box ---- */
+.seo-box {
+  background: #eaf8e6;
+  border-left: 5px solid #28a745;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+/* ---- Loader ---- */
+.loader {
+  display: none;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #0078ff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .output-container {
+    flex-direction: column;
+  }
+}
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: justify;
+  font-size: 16px;
+  line-height: 1.5;
+}

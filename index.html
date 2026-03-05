@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Article Rephraser</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>✨ Smart Article Rephraser ✨</header>
+
+  <main>
+
+   <div class="input-section">
+    <h2>Or Fetch an Online Article</h2>
+    <form id="url-form">
+        <input type="url" name="url" id="article-url" placeholder="Enter article URL..." required>
+        <button type="submit">Fetch & Rephrase</button>
+    </form>
+
+    <div id="status"></div>
+</div>
+
+
+    <form id="upload-form" enctype="multipart/form-data">
+      <div class="upload-section">
+        <label for="file-input">📄 Click to upload or drag your file here</label>
+        <input id="file-input" type="file" name="file" accept=".txt,.pdf,.docx">
+      </div>
+      <button type="submit">🚀 Rephrase Now</button>
+    </form>
+
+    <div class="loader" id="loader"></div>
+
+    <div class="output-container" id="output">
+      <div class="text-box">
+        <h3>Original Text</h3>
+        <pre id="original"></pre>
+      </div>
+      <div class="text-box">
+        <h3>Rephrased Text</h3>
+        <pre id="rephrased"></pre>
+      </div>
+    </div>
+
+    <div class="seo-box" id="seo"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("upload-form");
+    const loader = document.getElementById("loader");
+    const output = document.getElementById("output");
+    const seo = document.getElementById("seo");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loader.style.display = "block";
+      output.style.display = "none";
+      seo.innerHTML = "";
+
+      const formData = new FormData(form);
+      const response = await fetch("/process", { method: "POST", body: formData });
+      const data = await response.json();
+
+      loader.style.display = "none";
+      output.style.display = "flex";
+
+      if (data.error) {
+        alert(data.error);
+        return;
+      }
+
+      document.getElementById("original").textContent = data.original;
+      document.getElementById("rephrased").textContent = data.rephrased;
+      seo.innerHTML = `
+        <h3>SEO Summary</h3>
+        <p><b>Words:</b> ${data.seo.word_count}</p>
+        <p><b>Sentences:</b> ${data.seo.sentence_count}</p>
+        <p><b>Characters:</b> ${data.seo.char_count}</p>
+      `;
+    });
+  </script>
+  <script>
+const urlForm = document.getElementById('url-form');
+urlForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusDiv = document.getElementById('status');
+    statusDiv.innerText = "Fetching article...";
+
+    const url = document.getElementById('article-url').value.trim();
+    if (!url) {
+        statusDiv.innerText = "Please enter a valid URL.";
+        return;
+    }
+
+    try {
+        const res = await fetch('/fetch_article', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+
+        if (data.error) {
+            statusDiv.innerText = data.error;
+            return;
+        }
+
+        document.getElementById('original-text').innerText = data.original_excerpt;
+        document.getElementById('rephrased-text').innerText = data.rephrased_excerpt;
+        document.getElementById('keywords').innerText = data.keywords.join(", ");
+        document.getElementById('seo-summary').innerText = JSON.stringify(data.seo, null, 2);
+        statusDiv.innerText = "Article fetched and rephrased!";
+    } catch (err) {
+        statusDiv.innerText = "Error fetching article.";
+        console.error(err);
+    }
+});
+</script>
+
+</body>
+</html>
